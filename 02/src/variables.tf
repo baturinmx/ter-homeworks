@@ -13,7 +13,7 @@ variable "folder_id" {
 
 variable "default_zone" {
   type        = string
-  default     = "ru-central1-a"
+  default     = "ru-central1-d"
   description = "https://cloud.yandex.ru/docs/overview/concepts/geo-scope"
 }
 variable "default_cidr" {
@@ -31,8 +31,22 @@ variable "vpc_name" {
 
 ###ssh vars
 
-variable "vms_ssh_root_key" {
-  type        = string
-  default     = "<your_ssh_ed25519_key>"
-  description = "ssh-keygen -t ed25519"
+# variable "vms_ssh_public_root_key" {
+#   type        = string
+#   default     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICwT/V0qmrSz4zSEReJEQyzI2/o2U9CHCAAa7h1LDbYD"
+#   description = "ssh-keygen -t ed25519"
+# }
+
+variable "metadata" {
+  type = map(object({
+    serial_port_enable = string
+    ssh_keys           = string
+  }))
+
+  default = {
+    common = {
+      serial_port_enable = "1"
+      ssh_keys           = "ubuntu:ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICwT/V0qmrSz4zSEReJEQyzI2/o2U9CHCAAa7h1LDbYD"
+    }
+  }
 }
