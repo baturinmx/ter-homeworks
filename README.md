@@ -19,6 +19,13 @@
 
 Создал disk_vm.tf: описал три диска размером 1 ГБ через count и одиночную ВМ storage. Подключил диски к ней динамическим блоком secondary_disk с for_each
 
+![img2](img2.png)
+
+![img4](img4.png)
+
 ## Задание 4
 
 Создал ansible.tf и шаблон hosts.tftpl. Настроил генерацию инвентаря с тремя группами — webservers, databases и storage — с внешними IP-адресами и fqdn. Циклы в шаблоне обрабатывают переменное количество ВМ
+
+![img3](img3.png)
+

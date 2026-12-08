@@ -3,7 +3,7 @@ resource "yandex_compute_instance" "web" {
 
   name        = "${var.web_vm_prefix}-${count.index + 1}"
   platform_id = var.vm_platform_id
-  zone        = var.default_zone
+  zone        = local.web_vm_zones[count.index]
 
   resources {
     cores         = var.web_vm_profile.cpu
@@ -20,7 +20,7 @@ resource "yandex_compute_instance" "web" {
   }
 
   network_interface {
-    subnet_id          = yandex_vpc_subnet.develop.id
+    subnet_id          = yandex_vpc_subnet.develop[local.web_vm_zones[count.index]].id
     nat                = var.vm_assign_public_ip
     security_group_ids = [yandex_vpc_security_group.example.id]
   }

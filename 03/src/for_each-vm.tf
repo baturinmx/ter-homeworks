@@ -13,7 +13,7 @@ resource "yandex_compute_instance" "database" {
 
   name        = each.value.vm_name
   platform_id = var.vm_platform_id
-  zone        = var.default_zone
+  zone        = var.database_vm_zones[each.key]
 
   resources {
     cores         = each.value.cpu
@@ -24,13 +24,13 @@ resource "yandex_compute_instance" "database" {
   boot_disk {
     initialize_params {
       image_id = data.yandex_compute_image.ubuntu.id
-      type     = var.vm_boot_disk_type
+      type     = var.database_vm_disk_types[each.key]
       size     = each.value.disk_volume
     }
   }
 
   network_interface {
-    subnet_id          = yandex_vpc_subnet.develop.id
+    subnet_id          = yandex_vpc_subnet.develop[var.database_vm_zones[each.key]].id
     nat                = var.vm_assign_public_ip
     security_group_ids = [yandex_vpc_security_group.example.id]
   }

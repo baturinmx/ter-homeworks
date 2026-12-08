@@ -3,14 +3,14 @@ resource "yandex_compute_disk" "storage" {
 
   name = "storage-disk-${count.index + 1}"
   type = var.vm_boot_disk_type
-  zone = var.default_zone
+  zone = var.storage_vm_zone
   size = var.storage_disk_size
 }
 
 resource "yandex_compute_instance" "storage" {
   name                      = "storage"
   platform_id               = var.vm_platform_id
-  zone                      = var.default_zone
+  zone                      = var.storage_vm_zone
   allow_stopping_for_update = true
 
   resources {
@@ -28,7 +28,7 @@ resource "yandex_compute_instance" "storage" {
   }
 
   network_interface {
-    subnet_id          = yandex_vpc_subnet.develop.id
+    subnet_id          = yandex_vpc_subnet.develop[var.storage_vm_zone].id
     nat                = var.vm_assign_public_ip
     security_group_ids = [yandex_vpc_security_group.example.id]
   }

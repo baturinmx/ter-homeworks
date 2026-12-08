@@ -20,10 +20,15 @@ variable "default_zone" {
   default     = "ru-central1-a"
   description = "https://cloud.yandex.ru/docs/overview/concepts/geo-scope"
 }
+variable "availability_zones" {
+  type        = list(string)
+  default     = ["ru-central1-a", "ru-central1-d", "ru-central1-e"]
+  description = "Availability zones used to spread virtual machines and their disks"
+}
 variable "default_cidr" {
   type        = list(string)
-  default     = ["10.0.1.0/24"]
-  description = "https://cloud.yandex.ru/docs/vpc/operations/subnet-create"
+  default     = ["10.0.0.0/16"]
+  description = "VPC address range from which one subnet is created per availability zone"
 }
 
 variable "vpc_name" {
@@ -124,6 +129,36 @@ variable "storage_vm_profile" {
     disk = 10
   }
   description = "Compute and boot disk settings for the storage virtual machine"
+}
+
+variable "storage_vm_zone" {
+  type        = string
+  default     = "ru-central1-a"
+  description = "Availability zone for the storage VM and its attached disks"
+}
+
+variable "database_vm_zones" {
+  type        = map(string)
+  default = {
+    main    = "ru-central1-e"
+    replica = "ru-central1-e"
+  }
+  description = "Availability zone for each database VM"
+}
+
+variable "web_vm_zone" {
+  type        = string
+  default     = "ru-central1-d"
+  description = "Availability zone for the identical web VMs"
+}
+
+variable "database_vm_disk_types" {
+  type = map(string)
+  default = {
+    main    = "network-hdd"
+    replica = "network-ssd"
+  }
+  description = "Boot disk type for each database VM"
 }
 
 variable "each_vm" {
