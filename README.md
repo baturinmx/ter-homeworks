@@ -1,31 +1,52 @@
-# Ответ к заданию «Управляющие конструкции в коде Terraform»
+# Ответ к заданию «Продвинутые методы работы с Terraform»
 
 ## Задание 1
 
-#### Cкриншот входящих правил «Группы безопасности» в ЛК Yandex Cloud 
-![img1](img1.png)
+Скриншоты подключения к консоли и 
+![img4](img4.png)
+
+Скриншот вывода команды sudo nginx -t
+![img5](img5.png)
+
+Скриншот консоли ВМ yandex cloud с их метками
+![img2](img2.png)
+
+terraform console и скриншот содержимого модуля
+![img3](img3.png)
 
 ## Задание 2
 
-Создал count-vm.tf и описал две одинаковые ВМ web-1 и web-2 с помощью мета-аргумента count. Назначил им группу безопасности из задания 1
-
-Создал for_each-vm.tf и описал ВМ main и replica с помощью мета-аргумента for_each. Для их параметров использовал общую переменную each_vm
-
-Указал зависимость, чтобы web-ВМ создавались после ВМ баз данных
-
-Считал SSH-ключ с помощью file в локальную переменную и передал его в metadata
+Скриншот информации из terraform console о своем модуле
+![img6](img6.png)
 
 ## Задание 3
 
-Создал disk_vm.tf: описал три диска размером 1 ГБ через count и одиночную ВМ storage. Подключил диски к ней динамическим блоком secondary_disk с for_each
+Скриншот terraform state list и удаление модулей
+![img7](img7.png)
 
-![img2](img2.png)
+Скриншот terraform state list после импорта модулей
+![img8](img8.png)
 
-![img4](img4.png)
+Использованные команды:
+```
+  936  terraform state list
+  937  terraform state show module.vpc_dev.yandex_vpc_network.network
+  938  terraform state show module.vpc_dev.yandex_vpc_subnet.subnet
+  939  terraform state show 'module.marketing_vm.yandex_compute_instance.vm[0]'
+  940  terraform state show 'module.analytics_vm.yandex_compute_instance.vm[0]'
+  941  clear
+  942  terraform state list
+  943  terraform state rm module.vpc_dev
+  944  terraform state rm module.marketing_vm
+  945  terraform state rm module.analytics_vm
+  946  terraform state list
+  947  clear
+  948  terraform import module.vpc_dev.yandex_vpc_network.network enpf4r4ipe5n3ebueajq
+  949  terraform import module.vpc_dev.yandex_vpc_subnet.subnet
+  950  terraform import module.vpc_dev.yandex_vpc_subnet.subnet e9bk8mbfrjvq78h59uhs
+  951  terraform import 'module.marketing_vm.yandex_compute_instance.vm[0]' fhmduc32kj408nr41nvf
+  952  terraform import 'module.analytics_vm.yandex_compute_instance.vm[0]' fhmpht9i9bn2g1pr9hec
+  953  terraform state list
+```
 
-## Задание 4
-
-Создал ansible.tf и шаблон hosts.tftpl. Настроил генерацию инвентаря с тремя группами — webservers, databases и storage — с внешними IP-адресами и fqdn. Циклы в шаблоне обрабатывают переменное количество ВМ
-
-![img3](img3.png)
 

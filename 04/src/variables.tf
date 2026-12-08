@@ -1,6 +1,7 @@
 ###cloud vars
 variable "token" {
   type        = string
+  sensitive   = true
   description = "OAuth-token; https://cloud.yandex.ru/docs/iam/concepts/authorization/oauth-token"
 }
 
@@ -33,10 +34,9 @@ variable "vpc_name" {
 
 ###common vars
 
-variable "vms_ssh_root_key" {
+variable "ssh_public_key" {
   type        = string
-  default     = "your_ssh_ed25519_key"
-  description = "ssh-keygen -t ed25519"
+  description = "Public SSH key installed for the ubuntu user by cloud-init"
 }
 
 ###example vm_web var
